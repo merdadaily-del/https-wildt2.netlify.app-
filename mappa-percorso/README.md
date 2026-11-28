@@ -10,6 +10,18 @@ con l'andata in barca e il ritorno a piedi animati. Anteprima: `/mappa-percorso/
 <wt-route-map></wt-route-map>
 ```
 
+### Versione che si anima scrollando
+
+```html
+<wt-route-map scroll style="--wt-sticky-top: 64px"></wt-route-map>
+```
+
+Con l'attributo `scroll` la mappa resta ferma sullo schermo (sticky) mentre scorrono nove schede: introduzione,
+le sette tappe (porto, Cala Fortuna, Cala Monte di Luna, Baia degli Infreschi, sbarco a Pozzallo, Cala Bianca,
+Monte di Luna) e la vista d'insieme. Lo scroll guida l'animazione avanti e indietro. `--wt-sticky-top` è
+l'altezza della barra di navigazione fissa del sito, così la mappa non ci finisce sotto. I testi delle schede
+sono nell'elenco `STEPS` in cima a `wt-route-map.js`.
+
 Il componente prende colori e caratteri dalle variabili del sito (`--salvia`, `--sabbia`, `--mare`,
 `--terra`, `--f-titoli`, `--f-testo`). Non tocca il resto della pagina: stili e struttura sono
 chiusi nel suo shadow DOM. Si carica solo quando arriva vicino allo schermo e parte da solo quando
@@ -33,6 +45,7 @@ chiusi nel suo shadow DOM. Si carica solo quando arriva vicino allo schermo e pa
 | Linea di costa | OpenStreetMap, poligoni `land` via Overture Maps (release 2026-11-18) | Nitida a livello di singola caletta |
 | Boschi, macchia, prati, abitato | ESA WorldCover 2021, 10 m | Colori smorzati, trama puntinata solo nel bosco |
 | Spiagge, roccia, sentieri | OpenStreetMap | Solo i sentieri, appena accennati; nessuna strada |
+| Case | Sagome OpenStreetMap (1.861) e Microsoft ML Buildings (895), via Overture | Estruse in 3D con tetto piano chiaro. Altezza dal dato quando c'è, altrimenti stimata dalla superficie (1, 2 o 3 piani) e leggermente esagerata come il rilievo. Si caricano per ultime |
 | Tappe | OpenStreetMap: `natural=bay` per Cala Fortuna, Cala Monte di Luna e Baia degli Infreschi; `natural=beach` per la Spiaggia Pozzallo e Cala Bianca; il porto da Overture Places | Coordinate in `data/route.json` |
 | Sentiero a piedi | Rete pedonale OpenStreetMap, cammino minimo | Vedi sotto |
 | Rotta della barca | Calcolata sull'acqua | Vedi sotto |
@@ -72,7 +85,7 @@ Per tempi, colori delle linee, luce ed esagerazione del rilievo: `CONFIG` in cim
 
 - `wt-route-map.js` · il componente (Three.js, nessuna dipendenza esterna a runtime)
 - `vendor/` · Three.js r170 (licenza MIT), OrbitControls e linee spesse dagli esempi ufficiali
-- `data/` · altimetria (`terrain-height.png`, quota = (R·256 + G)/10 − 100 m), texture, `route.json`, anteprima
+- `data/` · `buildings.json` (sagome delle case in metri locali), altimetria (`terrain-height.png`, quota = (R·256 + G)/10 − 100 m), texture, `route.json`, anteprima
 - `tools/` · script per rigenerare i dati
 
 Attribuzioni richieste (già mostrate sotto la mappa): © OpenStreetMap contributors (ODbL),

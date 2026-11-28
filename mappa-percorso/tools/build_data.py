@@ -116,7 +116,7 @@ pal = {  # toni smorzati, presi dal paesaggio
 }
 col = np.zeros((TH, TW, 3), np.float32) + np.array(pal[20], np.float32)
 for k, v in pal.items(): col[lc == k] = v
-col = ndimage.gaussian_filter(col, sigma=(9.0, 9.0, 0))  # bordi morbidi tra classi
+col = ndimage.gaussian_filter(col, sigma=(5.5, 5.5, 0))  # bordi morbidi tra classi
 # spiagge e roccia OSM
 beach = raster(polys(base['land'], {'beach', 'shingle'}), TW, TH, ss=2)
 rock = raster(polys(base['land'], {'bare_rock'}), TW, TH, ss=2)
@@ -255,6 +255,28 @@ z = np.maximum(ndimage.gaussian_filter1d(z, 2), 1)
 ct = cum(dense)
 t_cb = float(cum(w1)[-1] / ct[-1])
 print('walk length m', ct[-1], 'cala bianca at', t_cb, 'z', z.min(), z.max(), 'up', np.sum(np.clip(np.diff(z), 0, None)))
+
+# ---------- Edifici: sagome OSM / Microsoft ML (via Overture) ----------
+# Altezza: quella del dato se c'e e non e piu bassa di una stima per superficie (1, 2 o 3 piani).
+blds = pickle.load(open('buildings.pkl', 'rb'))
+rngb = np.random.default_rng(11)
+bh, bp = [], []
+for r in blds:
+    if r.get('class') in ('roof', 'carport'): continue
+    g = wkb.loads(r['geometry'])
+    if g.geom_type != 'Polygon': continue
+    pts = [ll2m(x, y) for x, y in g.exterior.coords]
+    poly = LineString(pts)
+    area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:]))) / 2
+    if area < 15: continue
+    simp = list(LineString(pts).simplify(0.6).coords)
+    if simp[0] == simp[-1]: simp = simp[:-1]
+    if len(simp) < 3: continue
+    est = 4.2 if area < 60 else 6.4 if area < 220 else 8.6
+    h = max(r.get('height') or 0, (r.get('num_floors') or 0) * 3.1, est) + rngb.uniform(-0.6, 0.6)
+    bh.append(round(h, 1)); bp.append([round(v * 2) / 2 for xy in simp for v in xy])
+json.dump(dict(h=bh, p=bp), open(f'{OUT}/buildings.json', 'w'), separators=(',', ':'))
+print('buildings', len(bh))
 
 def rnd(v, k=1): return round(float(v), k)
 data = dict(

@@ -2,7 +2,7 @@
 
 - DEM: AWS Terrain Tiles (formato terrarium, zoom 13, circa 15 m per pixel)
 - Copertura del suolo: ESA WorldCover 2021, 10 m (file COG, letto solo nella finestra utile)
-- OpenStreetMap via Overture Maps (release fissata qui sotto): costa e terra, acque e cale, sentieri e strade
+- OpenStreetMap via Overture Maps (release fissata qui sotto): costa e terra, acque e cale, sentieri e strade, edifici
 
 Requisiti: pip install numpy pillow pyarrow shapely rasterio
 """
@@ -53,4 +53,8 @@ pickle.dump(base, open('base2.pkl', 'wb'))
 d = ds.dataset(f'{OVERTURE}/theme=transportation/type=segment/', filesystem=fs, format='parquet')
 f = (pc.field('bbox', 'xmin') > X0) & (pc.field('bbox', 'xmax') < X1) & (pc.field('bbox', 'ymin') > Y0) & (pc.field('bbox', 'ymax') < Y1)
 pickle.dump(d.to_table(filter=f, columns=['id', 'names', 'class', 'subtype', 'geometry']).to_pylist(), open('segment.pkl', 'wb'))
+# edifici (OpenStreetMap e Microsoft ML Buildings via Overture), solo nel riquadro della mappa
+d = ds.dataset(f'{OVERTURE}/theme=buildings/type=building/', filesystem=fs, format='parquet')
+f = (pc.field('bbox', 'xmin') > 15.360) & (pc.field('bbox', 'xmax') < 15.438) & (pc.field('bbox', 'ymin') > 39.984) & (pc.field('bbox', 'ymax') < 40.024)
+pickle.dump(d.to_table(filter=f, columns=['id', 'geometry', 'height', 'num_floors', 'class', 'sources']).to_pylist(), open('buildings.pkl', 'wb'))
 print('dati scaricati')

@@ -43,6 +43,19 @@ const STOP_INFO = {
 
 const MODES = { tutto: 'Itinerario', barca: 'Barca', trek: 'Trekking' };
 
+/* Tappe della modalità scroll: ogni scheda porta la mappa al momento indicato */
+const STEPS = [
+  { id: 'intro', title: 'La costa degli Infreschi', text: 'Da Marina di Camerota alla Baia degli Infreschi: un tratto di costa che si raggiunge soprattutto dal mare o a piedi.' },
+  { id: 'porto', title: 'Porto di Marina di Camerota', text: 'Si parte in barca dal porto del paese.' },
+  { id: 'fortuna', title: 'Cala Fortuna', text: 'Prima sosta, sotto la scogliera.' },
+  { id: 'montedi', title: 'Cala Monte di Luna', text: 'Seconda cala, poco più a est.' },
+  { id: 'infreschi', title: 'Baia degli Infreschi', text: 'Si passa davanti a Pozzallo e si arriva al porto naturale degli Infreschi.' },
+  { id: 'pozzallo', title: 'Sbarco a Pozzallo', text: 'Si torna indietro e si scende a terra. Da qui si continua a piedi.' },
+  { id: 'calabianca', title: 'Cala Bianca', text: 'Un chilometro di sentiero lungo la costa, poi il bagno.' },
+  { id: 'montediluna', title: 'Monte di Luna', text: 'Si risale sul Sentiero degli Infreschi, tra macchia e ulivi, fino a Monte di Luna.' },
+  { id: 'fine', title: 'Tutto il percorso', text: '' },
+];
+
 const css = `
 :host { display:block; position:relative; font-family: var(--f-testo, Figtree, system-ui, sans-serif); color: var(--terra, #1d211b);
   --wt-sabbia: var(--sabbia, #f4efe6); --wt-mare: var(--mare, #1e2d4a); --wt-salvia: var(--salvia, #4a5c3a); --wt-terra: var(--terra, #1d211b); }
@@ -97,6 +110,27 @@ svg { width:16px; height:16px; fill:none; stroke: currentColor; stroke-width:1.5
   .bar { position:static; margin-top:8px; padding:0; background:none; backdrop-filter:none; -webkit-backdrop-filter:none; justify-content:space-between; }
   .hint { left:12px; right:auto; top:10px; }
 }
+.scrolly { position:relative; }
+.sticky { position:sticky; top: var(--wt-sticky-top, 0px); height: calc(100vh - var(--wt-sticky-top, 0px)); height: calc(100dvh - var(--wt-sticky-top, 0px)); }
+.sticky .wrap { height:100%; }
+.sticky .frame { aspect-ratio:auto; height:100%; max-height:none; min-height:0; }
+.steps { position:relative; margin-top: calc(-100vh + var(--wt-sticky-top, 0px)); margin-top: calc(-100dvh + var(--wt-sticky-top, 0px)); pointer-events:none; }
+.step { min-height: 100vh; min-height: 100dvh; display:flex; align-items:center; padding: 0 28px; }
+.step:first-child { min-height: 70vh; min-height: 70dvh; }
+.card { pointer-events:auto; max-width: 320px; background: rgba(251,248,242,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: 18px 20px 16px; border-radius:2px; opacity:.25; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+.step.active .card { opacity:1; transform:none; }
+.card small { display:block; font-size:0.72rem; font-weight:600; color: var(--wt-salvia); margin-bottom:6px; letter-spacing:0.01em; font-variant-numeric: tabular-nums; }
+.card h3 { font-family: var(--f-titoli, Newsreader, Georgia, serif); font-weight:400; font-size:1.35rem; line-height:1.2; color: var(--wt-terra); margin:0 0 6px; }
+.card p { font-size:0.9rem; line-height:1.6; color:#2a2a2a; margin:0; text-wrap: pretty; }
+.card .km { margin-top:8px; font-size:0.82rem; color:#555; }
+.scrolly .bar, .scrolly .hint { display:none; }
+@media (max-width: 720px) {
+  .step { align-items:flex-end; padding: 0 14px 4vh; }
+  .card { max-width:none; width:100%; padding: 14px 16px 12px; }
+  .card h3 { font-size:1.15rem; }
+  .card p { font-size:0.86rem; }
+}
 @media (prefers-reduced-motion: reduce) { canvas, .poster, .tag, .dot { transition:none; } }
 `;
 
@@ -136,7 +170,11 @@ class WTRouteMap extends HTMLElement {
   connectedCallback() {
     if (this._init) return; this._init = true;
     const root = this.attachShadow({ mode: 'open' });
+    this.scrollMode = this.hasAttribute('scroll');
+    const stepsHtml = this.scrollMode ? `<div class="steps">${STEPS.map((st, i) => `<section class="step" data-step="${st.id}">
+        <div class="card"><small>${i === 0 ? 'Il percorso' : i === STEPS.length - 1 ? 'In sintesi' : `Tappa ${i} di ${STEPS.length - 2}`}</small><h3>${st.title}</h3>${st.text ? `<p>${st.text}</p>` : ''}${st.id === 'fine' ? '<p class="km"></p>' : ''}</div></section>`).join('')}</div>` : '';
     root.innerHTML = `<style>${css}</style>
+      ${this.scrollMode ? '<div class="scrolly"><div class="sticky">' : ''}
       <div class="wrap">
       <div class="frame" part="frame">
         <img class="poster" alt="" src="${new URL('poster.webp', BASE)}" onerror="this.remove()">
@@ -155,6 +193,7 @@ class WTRouteMap extends HTMLElement {
           </span>
         </div>
       </div>
+      ${this.scrollMode ? `</div>${stepsHtml}</div>` : ''}
       <div class="meta"><span class="b"><i></i>In barca <span class="km-b"></span></span><span class="t"><i></i>A piedi <span class="km-t"></span></span></div>
       <div class="credit">Dati: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>,
         ESA WorldCover 2021 (CC BY 4.0), AWS Terrain Tiles. La rotta della barca è indicativa: segue la costa a distanza di sicurezza.</div>`;
@@ -197,7 +236,8 @@ class WTRouteMap extends HTMLElement {
       new THREE.TextureLoader().loadAsync(new URL(big ? 'terrain-color-4k.jpg' : 'terrain-color.jpg', BASE).href).then((hi) => {
         this.prepTexture(hi); const old = this.terrain.material.map;
         this.terrain.material.map = hi; this.terrain.material.needsUpdate = true; old.dispose(); this.kick();
-      });
+        return fetch(new URL('buildings.json', BASE)).then((r) => r.json()).then((b) => { this.buildBuildings(b); this.kick(); });
+      }).catch((e) => console.warn('[wt-route-map] dettagli non caricati', e));
     } catch (err) {
       console.error('[wt-route-map]', err);
       this.$('.status').textContent = 'La mappa 3D non è disponibile su questo dispositivo.';
@@ -221,6 +261,41 @@ class WTRouteMap extends HTMLElement {
     const c0 = c | 0, r0 = r | 0, fc = c - c0, fr = r - r0;
     const h = lerp(lerp(H[r0 * gw + c0], H[r0 * gw + c0 + 1], fc), lerp(H[(r0 + 1) * gw + c0], H[(r0 + 1) * gw + c0 + 1], fc), fr);
     return Math.max(h, 0) * CONFIG.exaggeration;
+  }
+
+  /* Case del paese: sagome reali estruse, tetti piani chiari come nel Cilento costiero */
+  buildBuildings({ h, p }) {
+    const pos = [], col = []; const ex = 1.4;
+    const cream = new THREE.Color('#efe8d9'), white = new THREE.Color('#f7f4ec'), tile = new THREE.Color('#d8b9a0'), wall = new THREE.Color('#d9cfbc');
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const c = new THREE.Color();
+    for (let i = 0; i < p.length; i++) {
+      const f = p[i]; let ring = [];
+      for (let k = 0; k < f.length; k += 2) ring.push(new THREE.Vector2(f[k], f[k + 1]));
+      if (THREE.ShapeUtils.isClockWise(ring)) ring = ring.reverse();
+      let lo = Infinity, hi = -Infinity;
+      for (const v of ring) { const z = this.heightAt(v.x, v.y); lo = Math.min(lo, z); hi = Math.max(hi, z); }
+      if (hi < 0.3) continue; // sagoma finita in mare: la scarto
+      const base = lo - 2, top = hi + h[i] * ex;
+      const r = rnd(); const roof = r < 0.06 ? tile : r < 0.3 ? white : cream;
+      const tint = 0.97 + rnd() * 0.05;
+      // pareti
+      for (let k = 0; k < ring.length; k++) {
+        const a = ring[k], b = ring[(k + 1) % ring.length];
+        pos.push(a.x, base, -a.y, b.x, base, -b.y, b.x, top, -b.y, a.x, base, -a.y, b.x, top, -b.y, a.x, top, -a.y);
+        c.copy(wall).multiplyScalar(tint); for (let q = 0; q < 6; q++) col.push(c.r, c.g, c.b);
+      }
+      // tetto
+      c.copy(roof).multiplyScalar(tint);
+      for (const [i0, i1, i2] of THREE.ShapeUtils.triangulateShape(ring, [])) {
+        for (const v of [ring[i0], ring[i1], ring[i2]]) { pos.push(v.x, top, -v.y); col.push(c.r, c.g, c.b); }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }));
+    m.castShadow = m.receiveShadow = true; this.scene.add(m); this.buildings = m;
   }
 
   prepTexture(t) {
@@ -282,6 +357,11 @@ class WTRouteMap extends HTMLElement {
     this.resize();
 
     this.mode = 'tutto'; this.timeline = this.buildTimeline('tutto'); this.T = 0; this.playing = false;
+    if (this.scrollMode) {
+      controls.enabled = false;
+      this.stepEls = [...this.shadowRoot.querySelectorAll('.step')];
+      const km = this.$('.card .km'); const r = this.route; if (km) km.textContent = `Circa ${(r.boat.length_m / 1000).toFixed(0)} km in barca e ${(r.trek.length_m / 1000).toFixed(1).replace('.', ',')} km a piedi, con circa ${Math.round(r.trek.climb_m / 10) * 10} m di salita.`;
+    }
     this.cam = { ...this.timeline.poseAt(0) };
     this.clock = new THREE.Clock();
     if (this.reduced) { this.T = this.timeline.total; this.cam = { ...this.timeline.poseAt(this.T) }; }
@@ -398,7 +478,7 @@ class WTRouteMap extends HTMLElement {
     const aspect = this.aspect || 16 / 9; const narrow = aspect < 1;
     const fit = (pts, pitch, pad = 1.18) => { // posa che inquadra un insieme di punti
       const box = new THREE.Box3().setFromPoints(pts); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3());
-      const vf = THREE.MathUtils.degToRad(this.camera.fov); const hf = 2 * Math.atan(Math.tan(vf / 2) * aspect);
+      const vf = THREE.MathUtils.degToRad(this.camera.fov); const hf = 2 * Math.atan(Math.tan(vf / 2) * aspect * (this.scrollMode && !narrow ? 0.72 : 1));
       const dist = Math.max((sz.x * pad) / 2 / Math.tan(hf / 2), (sz.z * pad * Math.sin(pitch) + 300) / 2 / Math.tan(vf / 2));
       return pose(c.x, 40, c.z + 120, dist, 0, pitch);
     };
@@ -438,7 +518,7 @@ class WTRouteMap extends HTMLElement {
     const tmp = new THREE.Vector3(), ahead = new THREE.Vector3();
     const trekCenter = new THREE.Box3().setFromPoints(Tk.p).getCenter(new THREE.Vector3());
     const followBoat = (f, az) => { B.at(f, tmp); B.at(Math.min(1, f + 0.035), ahead); tmp.lerp(ahead, 0.5); return pose(tmp.x, 0, tmp.z + 60, followDist, az, 0.84); };
-    const followTrek = (f) => { Tk.at(f, tmp); Tk.at(Math.min(1, f + 0.08), ahead); tmp.lerp(ahead, 0.5); tmp.lerp(trekCenter, 0.55); return pose(tmp.x, tmp.y * 0.5, tmp.z + 120, followDist * (narrow ? 1.25 : 1.5), lerp(0.42, 0.18, f), 0.95); };
+    const followTrek = (f) => { Tk.at(f, tmp); Tk.at(Math.min(1, f + 0.08), ahead); tmp.lerp(ahead, 0.5); tmp.lerp(trekCenter, narrow ? 0.12 : 0.55); return pose(tmp.x, tmp.y * 0.5, tmp.z + 120, followDist * (narrow ? 1.4 : 1.5), lerp(0.42, 0.18, f), 0.95); };
 
     // fasi
     const ph = [];
@@ -476,7 +556,16 @@ class WTRouteMap extends HTMLElement {
       if (p.name === 'barca' && st.reached) st.dots = st.reached.map((r) => r.id).concat('porto');
       return st;
     };
-    return { total, at, poseAt: (T) => at(T).cam, final: fin, mode, phases: ph };
+    // istante in cui la mappa "si ferma" su ogni tappa (modalità scroll)
+    const P = (n) => ph.find((x) => x.name === n) || { t0: 0, t1: 0 };
+    const steps = {};
+    if (mode === 'tutto') {
+      const bt = P('barca').t0, tk = P('trek').t0;
+      Object.assign(steps, { intro: P('intro').t1 - 0.2, porto: P('porto').t1, pozzallo: P('pozzallo').t1 - 0.6,
+        calabianca: tk + cbReached + CONFIG.swim / 2, montediluna: P('trek').t1, fine: total });
+      for (const L of legs) if (L.stop !== 'pozzallo') steps[L.stop] = bt + L.t1 + CONFIG.dwell / 2;
+    }
+    return { total, at, poseAt: (T) => at(T).cam, final: fin, mode, phases: ph, steps };
   }
 
   /* ---------- Stato e interazione ---------- */
@@ -499,7 +588,21 @@ class WTRouteMap extends HTMLElement {
     const t = this.controls.target, off = this.camera.position.clone().sub(t); const d = off.length();
     Object.assign(this.cam, { x: t.x, y: t.y, z: t.z, dist: d, az: Math.atan2(off.x, off.z), pitch: Math.asin(clamp(off.y / d, -1, 1)) });
   }
-  autostart() { this._started = true; if (this.reduced) return; this.setPlaying(true); }
+  autostart() { this._started = true; if (this.reduced || this.scrollMode) return; this.setPlaying(true); }
+
+  /* modalità scroll: posizione delle schede -> istante della sequenza */
+  scrollTarget() {
+    const els = this.stepEls, st = this.timeline.steps; if (!els?.length) return this.T;
+    const anchor = innerHeight * 0.55; const tops = els.map((e) => e.getBoundingClientRect().top + e.offsetHeight / 2);
+    const times = els.map((e) => st[e.dataset.step] ?? 0);
+    let active = 0; tops.forEach((t, i) => { if (t - els[i].offsetHeight / 2 < anchor) active = i; });
+    els.forEach((e, i) => e.classList.toggle('active', i === active));
+    if (anchor <= tops[0]) return Math.max(0, times[0] - (tops[0] - anchor) / innerHeight * 3);
+    for (let i = 0; i < tops.length - 1; i++) {
+      if (anchor < tops[i + 1]) return lerp(times[i], times[i + 1], (anchor - tops[i]) / (tops[i + 1] - tops[i]));
+    }
+    return times[times.length - 1];
+  }
   restart() { this.T = 0; this.releaseCam(); this.setPlaying(true); }
   setMode(m) {
     this.mode = m; this.timeline = this.buildTimeline(m);
@@ -521,7 +624,10 @@ class WTRouteMap extends HTMLElement {
 
   resize() {
     const f = this.$('.frame'); const w = f.clientWidth, h = f.clientHeight; if (!w || !h) return;
-    this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
+    // in modalità scroll le schede coprono una parte della mappa: sposto l'inquadratura
+    if (this.scrollMode) { if (w >= 720) this.camera.setViewOffset(w, h, -w * 0.15, 0, w, h); else this.camera.setViewOffset(w, h, 0, h * 0.16, w, h); }
+    this.camera.updateProjectionMatrix();
     const prev = this.aspect; this.aspect = w / h; this.W = w; this.Hh = h;
     for (const l of this.lines) l.material.resolution.set(w, h);
     const narrow = w < 560;
@@ -603,6 +709,10 @@ class WTRouteMap extends HTMLElement {
     this._raf = requestAnimationFrame(() => this.loop());
     if (!this.visible) return;
     const dt = Math.min(this.clock.getDelta(), 0.1);
+    if (this.scrollMode) {
+      const target = this.scrollTarget(); const d = target - this.T;
+      if (Math.abs(d) > 0.005) { this.T += d * (1 - Math.exp(-dt / 0.35)); this._dirty = 2; }
+    }
     if (this.playing) {
       this.T += dt;
       if (this.T >= this.timeline.total) { this.T = this.timeline.total; this.setPlaying(false); }
