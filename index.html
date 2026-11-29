@@ -798,19 +798,12 @@
   .mappe h2 em { color: var(--terracotta-chiaro); }
   .mappe .section-label { color: var(--terracotta-chiaro); }
   .mappe .mp-intro { color: rgba(244,239,230,0.9); }
-  .mp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .mp-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 1100px; }
   .mp-card { margin: 0; background: var(--sabbia); color: var(--terra); }
   .mp-map { height: 380px; width: 100%; background: #e4ded2; }
   .mp-card figcaption { font-size: 0.97rem; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .mp-card figcaption a { color: var(--terracotta); }
-  .mp-replay { font: inherit; font-size: 0.95rem; background: none; border: 1px solid var(--salvia); color: var(--salvia);
-               border-radius: 999px; padding: 4px 14px; cursor: pointer; }
-  .mp-replay:hover { background: var(--salvia); color: white; }
-  .mp-steps { margin: 28px 0 0; padding-left: 1.3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 32px; color: rgba(244,239,230,0.92); }
-  .mp-note { font-size: 0.92rem; color: rgba(244,239,230,0.75); margin-top: 14px; }
   .mp-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--terracotta); border: 3px solid white; box-shadow: 0 0 0 6px rgba(161,79,51,.25); }
-  .mp-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--mare); border: 2px solid white; }
-  .mp-walker { width: 16px; height: 16px; border-radius: 50%; background: var(--terracotta); border: 3px solid white; box-shadow: 0 0 0 2px var(--mare); }
   .leaflet-tooltip.mp-tip { font-family: var(--f-testo); font-size: .88rem; color: var(--terra); border: none; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
   @media (max-width: 768px) { .mp-map { height: 320px; } .rv-score { display: flex; } }
 
@@ -824,8 +817,8 @@
   html { scroll-padding-top: 72px; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .faq-q { padding: 5px 0; margin: -5px 0; }
-  .nav-cta a, .mp-replay, .whatsapp-link { position: relative; }
-  .nav-cta a::before, .mp-replay::before, .whatsapp-link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  .nav-cta a, .whatsapp-link { position: relative; }
+  .nav-cta a::before, .whatsapp-link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
   .rv-card figcaption a, .form-privacy a, footer a[href="privacy.html"], #mp-gmaps { display: inline-block; padding-block: 12px; margin-block: -12px; }
   #contactForm [aria-invalid="true"] { border-color: var(--terracotta, #a14f33); }
 
@@ -1112,7 +1105,7 @@
   <p class="rv-note">Estratti di recensioni Airbnb scritte da ospiti che hanno effettivamente soggiornato tramite la piattaforma; le parti omesse sono indicate con […]. La selezione è nostra; tutte le recensioni sono consultabili <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">sull’annuncio Airbnb</a>.</p>
 </section>
 
-<!-- 5c · DOVE SIAMO + MAPPA ANIMATA DEL TREKKING -->
+<!-- 5c · DOVE SIAMO: mappa della villa -->
 <section class="mappe" id="dove-siamo" aria-labelledby="mappe-titolo">
   <div class="section-label">Dove siamo</div>
   <h2 id="mappe-titolo">Sulla collina di Monte di Luna, <em>sopra il mare.</em></h2>
@@ -1122,18 +1115,7 @@
       <div id="mp-map-villa" class="mp-map" role="img" aria-label="Mappa di Marina di Camerota con la posizione della villa a Monte di Luna"></div>
       <figcaption>La villa a Monte di Luna · <a id="mp-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=40.00768030193379,15.388783384616785" target="_blank" rel="noopener">Apri in Google Maps</a></figcaption>
     </figure>
-    <figure class="mp-card">
-      <div id="mp-map-trek" class="mp-map" role="img" aria-label="Mappa animata del sentiero da spiaggia Lentiscelle a Cala Bianca, passando per Cala Monte di Luna e spiaggia del Pozzallo"></div>
-      <figcaption>Il trekking: da Lentiscelle a Cala Bianca, circa 4 km · <button type="button" id="mp-replay" class="mp-replay">Rivedi il percorso</button></figcaption>
-    </figure>
   </div>
-  <ol class="mp-steps" aria-label="Tappe del trekking">
-    <li><strong>Spiaggia Lentiscelle</strong> — partenza del sentiero</li>
-    <li><strong>Cala Monte di Luna</strong> — arco naturale nella roccia</li>
-    <li><strong>Spiaggia del Pozzallo</strong> — prima caletta</li>
-    <li><strong>Cala Bianca</strong> — ciottoli bianchi e acqua turchese</li>
-  </ol>
-  <p class="mp-note">Tracciato indicativo, non utilizzabile per la navigazione.</p>
 </section>
 
 <!-- 6 · IL PROGRAMMA -->
@@ -1739,122 +1721,53 @@ document.addEventListener('keydown', e => {
 <!-- MAPPE: Leaflet caricato solo quando la sezione entra nello schermo -->
 <script>
 (function () {
-  // ---- Coordinate --------------------------------------------------------
-  // Villa: posizione approssimativa Airbnb. SOSTITUIRE con quella esatta.
+  // Mappa della villa (Leaflet incluso nel sito, in /vendor/leaflet/)
   var VILLA = [40.00768030193379, 15.388783384616785];
-  // Tappe (fonti: CAI per Lentiscelle; schede pubbliche per le cale)
-  var TAPPE = [
-    { nome: 'Spiaggia Lentiscelle', ll: [40.00070, 15.37682] },
-    { nome: 'Cala Monte di Luna',   ll: [39.99710, 15.39760] },
-    { nome: 'Spiaggia del Pozzallo',ll: [39.99720, 15.40760] },
-    { nome: 'Cala Bianca',          ll: [39.99734, 15.41102] }
-  ];
-  // Tracciato indicativo (punti intermedi nell'entroterra, sopra la costa)
-  var TRACCIATO = [
-    [40.00070, 15.37682], [40.00110, 15.38150], [40.00020, 15.38700],
-    [39.99900, 15.39250], [39.99760, 15.39760], [39.99830, 15.40250],
-    [39.99760, 15.40760], [39.99800, 15.40950], [39.99734, 15.41102]
-  ];
   var TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
   var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>';
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.getElementById('mp-gmaps').href =
     'https://www.google.com/maps/search/?api=1&query=' + VILLA[0] + ',' + VILLA[1];
 
+  // Prima il foglio di stile, poi lo script: se la mappa parte senza CSS le tessere si scompongono
   function loadLeaflet(cb) {
     if (window.L) return cb();
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.href = '/vendor/leaflet/leaflet.css';
+    css.onload = function () {
+      var js = document.createElement('script');
+      js.src = '/vendor/leaflet/leaflet.js';
+      js.onload = cb;
+      document.head.appendChild(js);
+    };
     document.head.appendChild(css);
-    var js = document.createElement('script');
-    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    js.onload = cb;
-    document.head.appendChild(js);
-  }
-
-  function baseMap(id, center, zoom) {
-    var m = L.map(id, { scrollWheelZoom: false, zoomControl: true, attributionControl: true })
-             .setView(center, zoom);
-    L.tileLayer(TILES, { attribution: ATTR, subdomains: 'abcd', maxZoom: 19 }).addTo(m);
-    return m;
   }
 
   function initVilla() {
-    var m = baseMap('mp-map-villa', VILLA, 14);
-    L.marker(VILLA, { icon: L.divIcon({ className: '', html: '<div class="mp-pin"></div>', iconSize: [24, 24] }),
+    var el = document.getElementById('mp-map-villa');
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var m = L.map(el, {
+      scrollWheelZoom: false,
+      dragging: !touch,          // su telefono un dito scorre la pagina, non la mappa
+      tap: false,
+      zoomControl: true
+    }).setView(VILLA, 15);
+    L.tileLayer(TILES, { attribution: ATTR, subdomains: 'abcd', maxZoom: 19 }).addTo(m);
+    L.marker(VILLA, { icon: L.divIcon({ className: '', html: '<div class="mp-pin"></div>', iconSize: [24, 24], iconAnchor: [12, 12] }),
                       keyboard: false })
       .addTo(m)
       .bindTooltip('Wild Table · la villa', { permanent: true, direction: 'top', offset: [0, -14], className: 'mp-tip' });
+    // Ricalcola le dimensioni se il riquadro cambia (rotazione del telefono, caratteri caricati dopo)
+    if ('ResizeObserver' in window) new ResizeObserver(function () { m.invalidateSize(); m.setView(VILLA, m.getZoom()); }).observe(el);
+    setTimeout(function () { m.invalidateSize(); }, 300);
   }
-
-  var trek = { map: null, line: null, walker: null, timer: null };
-
-  function initTrek() {
-    var m = trek.map = baseMap('mp-map-trek', [39.9990, 15.3940], 14);
-    m.fitBounds(L.latLngBounds(TRACCIATO.concat([VILLA])).pad(0.15));
-    TAPPE.forEach(function (t, i) {
-      L.marker(t.ll, { icon: L.divIcon({ className: '', html: '<div class="mp-dot"></div>', iconSize: [16, 16] }),
-                       keyboard: false })
-        .addTo(m)
-        .bindTooltip((i + 1) + '. ' + t.nome, { direction: i % 2 ? 'bottom' : 'top', className: 'mp-tip',
-                                                 permanent: i === 0 || i === TAPPE.length - 1 });
-    });
-    L.marker(VILLA, { icon: L.divIcon({ className: '', html: '<div class="mp-pin"></div>', iconSize: [24, 24] }),
-                      keyboard: false })
-      .addTo(m).bindTooltip('La villa', { direction: 'top', offset: [0, -12], className: 'mp-tip' });
-    animate();
-  }
-
-  // Interpola il tracciato in passi regolari e lo "disegna" progressivamente
-  function densify(pts, n) {
-    var out = [], segs = [], tot = 0;
-    for (var i = 1; i < pts.length; i++) {
-      var d = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]);
-      segs.push(d); tot += d;
-    }
-    for (var k = 0; k <= n; k++) {
-      var target = tot * k / n, acc = 0;
-      for (var s = 0; s < segs.length; s++) {
-        if (acc + segs[s] >= target || s === segs.length - 1) {
-          var f = segs[s] ? (target - acc) / segs[s] : 0;
-          out.push([pts[s][0] + (pts[s+1][0] - pts[s][0]) * f, pts[s][1] + (pts[s+1][1] - pts[s][1]) * f]);
-          break;
-        }
-        acc += segs[s];
-      }
-    }
-    return out;
-  }
-
-  function animate() {
-    var m = trek.map;
-    clearInterval(trek.timer);
-    if (trek.line) m.removeLayer(trek.line);
-    if (trek.walker) m.removeLayer(trek.walker);
-    var pts = densify(TRACCIATO, 160);
-    var style = { color: '#a14f33', weight: 5, opacity: .95, dashArray: '1 9', lineCap: 'round' };
-    if (reduced) { trek.line = L.polyline(pts, style).addTo(m); return; }
-    trek.line = L.polyline([pts[0]], style).addTo(m);
-    trek.walker = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="mp-walker"></div>', iconSize: [22, 22] }),
-                                     keyboard: false, interactive: false }).addTo(m);
-    var i = 1;
-    trek.timer = setInterval(function () {
-      if (i >= pts.length) { clearInterval(trek.timer); return; }
-      trek.line.addLatLng(pts[i]);
-      trek.walker.setLatLng(pts[i]);
-      i++;
-    }, 28);
-  }
-
-  document.getElementById('mp-replay').addEventListener('click', function () { if (trek.map) animate(); });
 
   var section = document.getElementById('dove-siamo');
   var started = false;
   function start() {
     if (started) return; started = true;
-    loadLeaflet(function () { initVilla(); initTrek(); });
+    loadLeaflet(initVilla);
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
