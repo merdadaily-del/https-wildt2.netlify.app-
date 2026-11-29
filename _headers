@@ -1,4 +1,8 @@
 # Sito non ancora pubblico: nessuna pagina deve comparire sui motori di ricerca.
-# Quando vuoi essere indicizzato, elimina questo file e rimetti "index, follow" in index.html.
+# Quando vuoi essere indicizzato, elimina la riga X-Robots-Tag e rimetti "index, follow" in index.html.
 /*
   X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

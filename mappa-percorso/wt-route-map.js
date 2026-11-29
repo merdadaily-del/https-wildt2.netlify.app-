@@ -10,11 +10,21 @@
  * Tutti i dati sono in ./data (vedi tools/README.md per come rigenerarli).
  * Nessun servizio esterno a runtime: Three.js e i dati sono serviti dal sito.
  */
-import * as THREE from './vendor/three.module.min.js';
-import { OrbitControls } from './vendor/OrbitControls.js';
-import { Line2 } from './vendor/Line2.js';
-import { LineGeometry } from './vendor/LineGeometry.js';
-import { LineMaterial } from './vendor/LineMaterial.js';
+// Three.js (circa 700 KB) si scarica solo quando la mappa si avvicina allo schermo, non al caricamento della pagina
+let THREE, OrbitControls, Line2, LineGeometry, LineMaterial, libsPromise;
+function loadLibs() {
+  libsPromise ||= Promise.all([
+    import('./vendor/three.module.min.js'),
+    import('./vendor/OrbitControls.js'),
+    import('./vendor/Line2.js'),
+    import('./vendor/LineGeometry.js'),
+    import('./vendor/LineMaterial.js'),
+  ]).then(([three, oc, l2, lg, lm]) => {
+    THREE = three; OrbitControls = oc.OrbitControls; Line2 = l2.Line2;
+    LineGeometry = lg.LineGeometry; LineMaterial = lm.LineMaterial;
+  });
+  return libsPromise;
+}
 
 const BASE = new URL('./data/', import.meta.url);
 
@@ -115,8 +125,8 @@ svg { width:16px; height:16px; fill:none; stroke: currentColor; stroke-width:1.5
 .sticky .wrap { height:100%; }
 .sticky .frame { aspect-ratio:auto; height:100%; max-height:none; min-height:0; }
 .steps { position:relative; margin-top: calc(-100vh + var(--wt-sticky-top, 0px)); margin-top: calc(-100dvh + var(--wt-sticky-top, 0px)); pointer-events:none; }
-.step { min-height: 100vh; min-height: 100dvh; display:flex; align-items:center; padding: 0 28px; }
-.step:first-child { min-height: 70vh; min-height: 70dvh; }
+.step { min-height: 58vh; min-height: 58dvh; display:flex; align-items:center; padding: 0 28px; }
+.step:first-child { min-height: 50vh; min-height: 50dvh; }
 .card { pointer-events:auto; max-width: 320px; background: rgba(251,248,242,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   padding: 18px 20px 16px; border-radius:2px; opacity:.25; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
 .step.active .card { opacity:1; transform:none; }
@@ -218,6 +228,7 @@ class WTRouteMap extends HTMLElement {
   /* ---------- Caricamento progressivo ---------- */
   async load() {
     try {
+      await loadLibs();
       const [route, heightImg, lowTex] = await Promise.all([
         fetch(new URL('route.json', BASE)).then((r) => r.json()),
         fetch(new URL('terrain-height.png', BASE)).then((r) => r.blob()).then((b) => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })),
