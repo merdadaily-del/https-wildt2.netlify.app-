@@ -813,6 +813,12 @@
   .mp-walker { width: 16px; height: 16px; border-radius: 50%; background: var(--terracotta); border: 3px solid white; box-shadow: 0 0 0 2px var(--mare); }
   .leaflet-tooltip.mp-tip { font-family: var(--f-testo); font-size: .88rem; color: var(--terra); border: none; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
   @media (max-width: 768px) { .mp-map { height: 320px; } .rv-score { display: flex; } }
+
+  /* ── IL PERCORSO: mappa 3D animata allo scroll (componente in /mappa-percorso/) ── */
+  .percorso { background: var(--sabbia); }
+  .percorso-intro { max-width: 560px; color: #555; margin-bottom: 48px; text-wrap: pretty; }
+  .percorso wt-route-map { --wt-sticky-top: 66px; display: block; }
+  @media (max-width: 768px) { .percorso wt-route-map { --wt-sticky-top: 65px; } }
 </style>
 </head>
 <body>
@@ -824,6 +830,7 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="#esperienza">L'esperienza</a></li>
     <li><a href="#territorio">Il territorio</a></li>
+    <li><a href="#percorso">Il percorso</a></li>
     <li><a href="#recensioni">Recensioni</a></li>
     <li><a href="#vincenza">Vincenza</a></li>
     <li><a href="#programma">Il programma</a></li>
@@ -1038,6 +1045,14 @@
   </div>
 </section>
 
+<!-- 5a · IL PERCORSO: mappa 3D animata allo scroll -->
+<section class="percorso" id="percorso" aria-labelledby="percorso-titolo">
+  <div class="section-label">Il percorso</div>
+  <h2 id="percorso-titolo">All'andata il mare, <em>al ritorno il sentiero.</em></h2>
+  <p class="percorso-intro">Si parte in barca dal porto di Marina di Camerota e si costeggia fino alla Baia degli Infreschi, con soste nelle cale. Si sbarca a Pozzallo, si cammina fino a Cala Bianca per un bagno e si torna a piedi sul Sentiero degli Infreschi, tra macchia e ulivi, fino a Monte di Luna.</p>
+  <wt-route-map scroll></wt-route-map>
+</section>
+
 <!-- 5b · RECENSIONI AIRBNB DELLA VILLA (estratti rilevati il 29/11/2026; tagli indicati con […]) -->
 <section class="recensioni" id="recensioni" aria-labelledby="recensioni-titolo">
   <div class="section-label">Recensioni del soggiorno</div>
@@ -1055,7 +1070,7 @@
     </figure>
     <figure class="rv-card">
       <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
-      <blockquote>«La casa di Ugo corrisponde perfettamente a quanto descritto sul sito. […] Il proprietario Ugo, e sua madre la sig.ra Antonella, sono stati disponibilissimi in merito alle nostre richieste di vario genere. […] Una citazione particolare va fatta alla sig.ra Antonella, ci ha fatto assaggiare una melanzana ripiena gustosissima, tipica cilentana, preparata direttamente da lei, provare( assaggiare) per credere. Sicuramente contiamo di ritornare l’anno prossimo nella casa di Ugo.»</blockquote>
+      <blockquote>«La casa di Ugo corrisponde perfettamente a quanto descritto sul sito. […] Il proprietario Ugo, e sua madre la sig.ra Antonella, sono stati disponibilissimi in merito alle nostre richieste di vario genere. […] Una citazione particolare va fatta alla sig.ra ANTONELLa’, ci ha fatto assaggiare una melanzana ripiena gustosissima, tipica cilentana, preparata direttamente da lei, provare( assaggiare) per credere. Sicuramente contiamo di ritornare l’anno prossimo nella casa di Ugo.»</blockquote>
       <figcaption><strong>Aniello</strong> · agosto 2018 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
     </figure>
     <figure class="rv-card">
@@ -1836,5 +1851,6 @@ document.addEventListener('keydown', e => {
   } else { start(); }
 })();
 </script>
+<script type="module" src="/mappa-percorso/wt-route-map.js"></script>
 </body>
 </html>
