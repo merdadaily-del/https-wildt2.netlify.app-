@@ -851,6 +851,13 @@
   .territorio .mp-card { margin: 0; background: white; }
   .mp-lbl--paese small { font-family: var(--f-testo); font-size: .7em; color: #6d6656; }
 
+  .chi-sono { background: var(--sabbia); }
+  .chi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1100px; }
+  .chi-sono p { margin-bottom: 16px; font-size: 1.06rem; }
+  .chi-foto { position: relative; padding: 0 0 18% 0; }
+  .chi-img { display: block; width: 78%; height: auto; aspect-ratio: 450 / 580; object-fit: cover; margin-left: auto; }
+  .chi-img-2 { position: absolute; left: 0; bottom: 0; width: 46%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; border: 6px solid var(--sabbia); }
+  @media (max-width: 768px) { .chi-grid { grid-template-columns: 1fr; gap: 40px; } }
 </style>
 </head>
 <body>
@@ -1209,6 +1216,23 @@
     </form>
     <p class="attesa-ok" id="attesaOk" hidden role="status">Grazie, sei in lista. Ti avvisiamo appena escono le nuove date.</p>
     <a href="https://wa.me/393491751853?text=Ciao%20Ugo%2C%20vorrei%20essere%20avvisato%20quando%20escono%20le%20nuove%20date%20di%20Wild%20Table%20Cilento." class="date-notify" target="_blank" rel="noopener">Preferisci WhatsApp? Scrivici →</a>
+  </div>
+</section>
+
+<!-- 5a · CHI SONO -->
+<section class="chi-sono" id="chi-sono" aria-labelledby="chi-sono-titolo">
+  <div class="chi-grid">
+    <div>
+      <div class="section-label">Chi sono</div>
+      <h2 id="chi-sono-titolo">Sono Ugo, <em>e questa è casa mia.</em></h2>
+      <p>La villa di Monte di Luna è la casa della mia famiglia. Da anni ospitiamo qui viaggiatori, e chi è passato da noi ricorda soprattutto l'accoglienza di mia madre Antonella e le sue melanzane ripiene.</p>
+      <p>Con Wild Table ho voluto fare un passo in più: non solo un posto dove dormire, ma il Cilento come lo vivo io. Il mare visto dalla barca, i sentieri sopra le cale, la cucina di casa e una tavola lunga la sera, con poche persone e senza fretta.</p>
+      <p>Sono io a risponderti su WhatsApp prima di partire e ad aspettarti alla villa. Se hai una domanda, scrivimi: ti rispondo io, non un call center.</p>
+    </div>
+    <div class="chi-foto">
+      <img class="chi-img" src="ugo-pescato.webp" width="450" height="580" loading="lazy" decoding="async" alt="Ugo con il pescato del giorno in una strada di Marina di Camerota, accanto alla sua Vespa">
+      <img class="chi-img-2" src="ugo-barca.webp" width="520" height="460" loading="lazy" decoding="async" alt="Ugo sorridente in barca, con il mare del Cilento alle spalle">
+    </div>
   </div>
 </section>
 
