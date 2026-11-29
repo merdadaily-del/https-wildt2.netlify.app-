@@ -369,6 +369,11 @@
   }
   .date-notify:hover { opacity: 0.75; }
   .date-note { font-size: 0.82rem; color: rgba(242,237,228,0.72); max-width: 640px; }
+  .attesa { max-width: 560px; }
+  .attesa[hidden], .attesa-ok[hidden], .date-grid[hidden], .date-note[hidden] { display: none; }
+  .attesa-form { display: grid; gap: 14px; margin-bottom: 8px; }
+  .attesa-form .form-btn { justify-self: start; background: var(--sabbia); color: var(--salvia); }
+  .attesa-ok { font-family: var(--f-titoli); font-size: 1.3rem; color: var(--sabbia); margin-bottom: 8px; }
   @media (max-width: 768px) {
     .date-grid { grid-template-columns: 1fr 1fr; }
   }
@@ -1155,6 +1160,26 @@
     </div>
   </div>
   <p class="date-note">Ogni pacchetto (The Experience, Long Weekend, Self Drive) è disponibile per tutte le date: scrivici indicando la tua preferenza.</p>
+  <!-- LISTA D'ATTESA: compare da sola quando non ci sono date future (vedi script "Date") -->
+  <div class="attesa" id="attesa" hidden>
+    <form class="attesa-form" id="attesaForm" name="lista-attesa" method="POST" action="/grazie.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="lista-attesa">
+      <p class="hp" aria-hidden="true"><label for="attesa-bot">Non compilare</label><input type="text" id="attesa-bot" name="bot-field" tabindex="-1" autocomplete="off"></p>
+      <div class="field">
+        <label for="attesa-nome">Nome <span style="text-transform:none;letter-spacing:0">(facoltativo)</span></label>
+        <input type="text" id="attesa-nome" name="nome" autocomplete="given-name">
+      </div>
+      <div class="field">
+        <label for="attesa-contatto">Email o numero WhatsApp</label>
+        <input type="text" id="attesa-contatto" name="contatto" autocomplete="email" required aria-describedby="attesaError">
+      </div>
+      <button type="submit" class="form-btn">Avvisami per primo</button>
+      <div class="form-error" id="attesaError" role="alert"></div>
+      <p class="form-privacy">Ti scriviamo solo per avvisarti delle nuove date, come spiegato nell'<a href="privacy.html">informativa privacy</a>.</p>
+    </form>
+    <p class="attesa-ok" id="attesaOk" hidden role="status">Grazie, sei in lista. Ti avvisiamo appena escono le nuove date.</p>
+    <a href="https://wa.me/393491751853?text=Ciao%20Ugo%2C%20vorrei%20essere%20avvisato%20quando%20escono%20le%20nuove%20date%20di%20Wild%20Table%20Cilento." class="date-notify" target="_blank" rel="noopener">Preferisci WhatsApp? Scrivici →</a>
+  </div>
 </section>
 
 <!-- 5b · RECENSIONI AIRBNB DELLA VILLA (estratti rilevati il 29/11/2026; tagli indicati con […]) -->
@@ -1551,8 +1576,41 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.pau
     });
   });
 
-  // Senza date future la sezione non compare (il modulo raccoglie comunque l'interesse)
-  if (visibili === 0) $('date').hidden = true;
+  // Senza date future la sezione diventa una lista d'attesa
+  if (visibili === 0) {
+    $('dateGrid').hidden = true;
+    document.querySelector('#date .date-note').hidden = true;
+    $('dateIntro').textContent = 'I nuovi weekend sono in arrivo. Lasciaci la tua email o il tuo WhatsApp: ti avvisiamo per primo, prima che le date escano sul sito.';
+    $('attesa').hidden = false;
+  }
+})();
+
+// ── Lista d'attesa — Netlify Forms ──
+(function setupAttesa() {
+  const form = $('attesaForm'), err = $('attesaError'), campo = $('attesa-contatto');
+  const valido = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/[\s.\-()]/g, '').match(/^\+?\d{8,15}$/);
+  campo.addEventListener('input', () => campo.removeAttribute('aria-invalid'));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.classList.remove('show');
+    if (!valido(campo.value.trim())) {
+      err.textContent = campo.value.trim() ? 'Controlla l’email o il numero: sembra incompleto.' : 'Scrivi la tua email o il tuo numero WhatsApp.';
+      err.classList.add('show'); campo.setAttribute('aria-invalid', 'true'); campo.focus();
+      return;
+    }
+    const btn = form.querySelector('.form-btn'), testo = btn.textContent;
+    btn.textContent = 'Invio in corso…'; btn.disabled = true;
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                     body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.hidden = true; $('attesaOk').hidden = false;
+    } catch (_) {
+      btn.textContent = testo; btn.disabled = false;
+      err.textContent = 'La richiesta non è partita. Riprova tra poco oppure scrivici su WhatsApp.';
+      err.classList.add('show');
+    }
+  });
 })();
 
 // ── FAQ accordion (anche da tastiera) ──
