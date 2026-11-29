@@ -806,9 +806,18 @@
   .mp-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 1100px; }
   .mp-card { margin: 0; background: var(--sabbia); color: var(--terra); }
   .mp-map { display: block; height: 380px; width: 100%; border: 0; background: #e4ded2; }
+  .mp-static { height: auto; overflow: hidden; }
+  .mp-stage { position: relative; width: 100%; }
+  .mp-stage img { display: block; width: 100%; height: auto; }
+  .mp-pin { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--terracotta); border: 3px solid white; box-shadow: 0 0 0 6px rgba(161,79,51,.25); }
+  .mp-lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: .82rem; color: #5b5547; letter-spacing: .01em; }
+  .mp-lbl--paese { font-family: var(--f-titoli); font-size: 1.15rem; color: var(--terra); }
+  .mp-lbl--small { font-size: .78rem; color: #6d6656; }
+  .mp-lbl--villa { transform: translate(-50%, calc(-100% - 16px)); background: white; color: var(--terra); padding: 4px 9px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.18); font-size: .88rem; }
+  @media (max-width: 768px) { .mp-stage { width: 190%; margin-left: -22%; } }
   .mp-card figcaption { font-size: 0.97rem; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .mp-card figcaption a { color: var(--terracotta); }
-  @media (max-width: 768px) { .mp-map { height: 320px; } .rv-score { display: flex; } }
+  @media (max-width: 768px) { .mp-map:not(.mp-static) { height: 320px; } .rv-score { display: flex; } }
 
   /* ── IL PERCORSO: mappa 3D animata allo scroll (componente in /mappa-percorso/) ── */
   .percorso { background: var(--sabbia); }
@@ -881,7 +890,7 @@
     <div><dt>Dove si dorme</dt><dd>In una villa privata a Monte di Luna, sopra Marina di Camerota: due appartamenti con camere doppie, a volte condivise con un altro ospite.</dd></div>
     <div><dt>Quando</dt><dd>Da venerdì sera a domenica. Con il Long Weekend da giovedì a lunedì.</dd></div>
     <div><dt>Come ci si muove</dt><dd>Il driver privato è sempre con voi, dall'arrivo in stazione a Pisciotta-Palinuro alla partenza, in tutti i pacchetti tranne Self Drive.</dd></div>
-    <div><dt>Quanto costa</dt><dd>Self Drive 340 €, The Experience 440 €, Long Weekend 610 € a persona. Colazioni incluse.</dd></div>
+    <div><dt>Quanto costa</dt><dd><strong>Da 340 € a persona</strong>, con villa, colazioni, gita in barca, trekking con guida, cooking class e cena già inclusi.<br>Self Drive 340 €: 2 notti, arrivi con la tua auto.<br>The Experience 440 €: 2 notti, driver dalla stazione.<br>Long Weekend 610 €: 4 notti, driver dalla stazione.<br>Il viaggio fino al Cilento è escluso.</dd></div>
   </dl>
 </section>
 
@@ -1299,8 +1308,18 @@
   <p class="mp-intro">La villa è a Monte di Luna, a circa 1,3 km in salita dal paese di Marina di Camerota. Il sentiero costiero che parte da Cala Bianca arriva proprio qui: il sabato si torna a piedi fino a casa.</p>
   <div class="mp-grid">
     <figure class="mp-card">
-      <iframe class="mp-map" title="Mappa: la villa a Monte di Luna, Marina di Camerota" src="https://maps.google.com/maps?q=40.00768030193379,15.388783384616785&amp;z=15&amp;hl=it&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <figcaption>La villa a Monte di Luna · <a id="mp-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=40.00768030193379,15.388783384616785" target="_blank" rel="noopener">Apri in Google Maps</a></figcaption>
+      <div class="mp-map mp-static" role="img" aria-label="Mappa di Marina di Camerota: la villa a Monte di Luna, sopra il paese e il porto">
+        <div class="mp-stage">
+          <img src="img/mappa-villa.svg" alt="" width="1600" height="917" loading="lazy" decoding="async">
+          <span class="mp-lbl mp-lbl--paese" style="left:24%;top:46%">Marina di Camerota</span>
+          <span class="mp-lbl mp-lbl--small" style="left:18.1%;top:70%">Porto</span>
+          <span class="mp-lbl mp-lbl--small" style="left:81%;top:84%">Pozzallo</span>
+          <span class="mp-lbl mp-lbl--small" style="left:92.2%;top:84%">Cala Bianca</span>
+          <span class="mp-pin" style="left:44.77%;top:34.01%"></span>
+          <span class="mp-lbl mp-lbl--villa" style="left:44.77%;top:34.01%">Wild Table · la villa</span>
+        </div>
+      </div>
+      <figcaption>La villa a Monte di Luna · <a id="mp-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=40.00768030193379,15.388783384616785" target="_blank" rel="noopener">Apri in Google Maps</a> <small style="margin-left:auto;opacity:.7">Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></small></figcaption>
     </figure>
   </div>
 </section>
