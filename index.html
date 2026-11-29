@@ -819,6 +819,16 @@
   .percorso-intro { max-width: 560px; color: #555; margin-bottom: 48px; text-wrap: pretty; }
   .percorso wt-route-map { --wt-sticky-top: 66px; display: block; }
   @media (max-width: 768px) { .percorso wt-route-map { --wt-sticky-top: 65px; } }
+  /* Usabilità (verifica UI/UX del 29/11/2026): aree di tocco di almeno 44px senza cambiare l'aspetto,
+     ancore che non finiscono sotto la barra fissa, scorrimento morbido solo senza "riduci movimento" */
+  html { scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .faq-q { padding: 5px 0; margin: -5px 0; }
+  .nav-cta a, .mp-replay, .whatsapp-link { position: relative; }
+  .nav-cta a::before, .mp-replay::before, .whatsapp-link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  .rv-card figcaption a, .form-privacy a, footer a[href="privacy.html"], #mp-gmaps { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  #contactForm [aria-invalid="true"] { border-color: var(--terracotta, #a14f33); }
+
 </style>
 </head>
 <body>
@@ -1579,6 +1589,7 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 });
 
 // ── Modulo — Netlify Forms ──
+contactForm.addEventListener('input', e => { if (e.target.checkValidity && e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
 const NOMI_CAMPI = { nome: 'nome', cognome: 'cognome', email: 'email', data: 'data preferita', pacchetto: 'pacchetto', persone: 'numero di persone' };
 contactForm.addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -1591,6 +1602,8 @@ contactForm.addEventListener('submit', async function(e) {
     errorBox.textContent = emailErrata
       ? 'Controlla l’indirizzo email: sembra incompleto.'
       : 'Completa questi campi: ' + invalidi.map(f => NOMI_CAMPI[f.id] || f.id).join(', ') + '.';
+    this.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+    invalidi.forEach(f => f.setAttribute('aria-invalid', 'true'));
     errorBox.classList.add('show');
     invalidi[0].focus();
     return;
