@@ -7,7 +7,7 @@
 
 <!-- SEO BASE -->
 <title>Gita in barca, trekking e cooking class a Marina di Camerota | Wild Table</title>
-<meta name="description" content="Weekend a Marina di Camerota, nel Cilento, per massimo 8 persone: gita in barca nell'Area Marina Protetta, bagno a Cala Bianca e ritorno a piedi sul sentiero costiero, cooking class con una cuoca locale. Si dorme in villa a Monte di Luna. Da 340 € a persona.">
+<meta name="description" content="Weekend a Marina di Camerota (Salerno), nel Cilento, per massimo 8 persone: gita in barca nell'Area Marina Protetta, bagno a Cala Bianca e ritorno a piedi sul sentiero costiero, cooking class con una cuoca locale. Si dorme in villa a Monte di Luna. Da 340 € a persona.">
 <meta name="keywords" content="cooking class Marina di Camerota, trekking Marina di Camerota, gita in barca Marina di Camerota, weekend Cilento, corso di cucina cilentana, esperienze Marina di Camerota">
 <!-- SITO NON ANCORA PUBBLICO: quando vuoi comparire su Google, rimetti "index, follow" e togli il file _headers -->
 <meta name="robots" content="noindex, nofollow">
@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wildt2.netlify.app/">
 <meta property="og:title" content="Gita in barca, trekking e cooking class a Marina di Camerota | Wild Table">
-<meta property="og:description" content="Weekend a Marina di Camerota, nel Cilento, per massimo 8 persone: gita in barca nell'Area Marina Protetta, bagno a Cala Bianca e ritorno a piedi sul sentiero costiero, cooking class con una cuoca locale. Si dorme in villa a Monte di Luna. Da 340 € a persona.">
+<meta property="og:description" content="Weekend a Marina di Camerota (Salerno), nel Cilento, per massimo 8 persone: gita in barca nell'Area Marina Protetta, bagno a Cala Bianca e ritorno a piedi sul sentiero costiero, cooking class con una cuoca locale. Si dorme in villa a Monte di Luna. Da 340 € a persona.">
 <meta property="og:image" content="https://wildt2.netlify.app/barca-caletta.jpg">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Wild Table Cilento">
@@ -33,7 +33,7 @@
 <!-- TWITTER CARD -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gita in barca, trekking e cooking class a Marina di Camerota | Wild Table">
-<meta name="twitter:description" content="Weekend a Marina di Camerota, nel Cilento, per massimo 8 persone: gita in barca nell'Area Marina Protetta, bagno a Cala Bianca e ritorno a piedi sul sentiero costiero, cooking class con una cuoca locale. Si dorme in villa a Monte di Luna. Da 340 € a persona.">
+<meta name="twitter:description" content="Weekend a Marina di Camerota (Salerno), nel Cilento, per massimo 8 persone: gita in barca nell'Area Marina Protetta, bagno a Cala Bianca e ritorno a piedi sul sentiero costiero, cooking class con una cuoca locale. Si dorme in villa a Monte di Luna. Da 340 € a persona.">
 <meta name="twitter:image" content="https://wildt2.netlify.app/barca-caletta.jpg">
 
 <!-- STRUCTURED DATA: solo Organization, WebSite e FAQ (nessun dato di hotel o recensioni) -->
@@ -814,7 +814,7 @@
   .mp-lbl--paese { font-family: var(--f-titoli); font-size: 1.15rem; color: var(--terra); }
   .mp-lbl--small { font-size: .78rem; color: #6d6656; }
   .mp-lbl--villa { transform: translate(-50%, calc(-100% - 16px)); background: white; color: var(--terra); padding: 4px 9px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.18); font-size: .88rem; }
-  @media (max-width: 768px) { .mp-stage { width: 190%; margin-left: -22%; } }
+  @media (max-width: 768px) { .mp-stage { width: 190%; margin-left: -22%; } .mp-lbl--paese { left: 12.5% !important; transform: translate(0, -50%); font-size: 1rem; } }
   .mp-card figcaption { font-size: 0.97rem; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .mp-card figcaption a { color: var(--terracotta); }
   @media (max-width: 768px) { .mp-map:not(.mp-static) { height: 320px; } .rv-score { display: flex; } }
@@ -833,6 +833,23 @@
   .nav-cta a::before, .whatsapp-link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
   .rv-card figcaption a, .form-privacy a, footer a[href="privacy.html"], #mp-gmaps { display: inline-block; padding-block: 12px; margin-block: -12px; }
   #contactForm [aria-invalid="true"] { border-color: var(--terracotta, #a14f33); }
+
+  /* Contenuti da aprire (accorciano la pagina) */
+  .more { margin-top: 8px; }
+  .more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--salvia); padding: 12px 0; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "+"; font-size: 1.2rem; line-height: 1; width: 14px; }
+  .more[open] summary::before { content: "–"; }
+  .vincenza .more summary { color: var(--terracotta-chiaro); }
+  .more[open] > :not(summary) { margin-top: 12px; }
+  .rv-more { display: none; }
+  .rv-grid.open .rv-more { display: block; }
+  .more-btn { font: inherit; font-weight: 500; background: none; border: 1px solid var(--salvia); color: var(--salvia); padding: 10px 20px; min-height: 44px; cursor: pointer; border-radius: 2px; margin: 4px 0 20px; }
+  .more-btn:hover { background: var(--salvia); color: white; }
+  .territorio .mp-wrap { margin: 48px 0 40px; }
+  .territorio .mp-intro { color: #2a2a2a; }
+  .territorio .mp-card { margin: 0; background: white; }
+  .mp-lbl--paese small { font-family: var(--f-testo); font-size: .7em; color: #6d6656; }
 
 </style>
 </head>
@@ -871,7 +888,7 @@
   </button>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Weekend per piccoli gruppi a Marina di Camerota, Cilento</div>
+    <div class="hero-eyebrow">Weekend per piccoli gruppi a Marina di Camerota (Salerno), nel Cilento</div>
     <h1>Gita in barca, trekking e cooking class a <em>Marina di Camerota</em></h1>
     <p class="hero-sub">Tre giorni da venerdì a domenica, in un gruppo di massimo 8 persone. Si esce in barca nell'Area Marina Protetta fino alla Baia degli Infreschi, si fa il bagno a Cala Bianca e si torna a piedi sul sentiero costiero. Si cucina con una cuoca del posto e si dorme in una villa a Monte di Luna, con driver privato dalla stazione.</p>
     <div class="hero-actions">
@@ -887,7 +904,7 @@
   <h2 id="in-breve-titolo" class="in-breve-titolo">Wild Table in breve</h2>
   <dl class="in-breve-grid">
     <div><dt>Cosa si fa</dt><dd>Gita in barca nell'Area Marina Protetta Costa degli Infreschi, bagno a Cala Bianca e ritorno a piedi con guida sul sentiero costiero fino alla villa, cooking class con una cuoca cilentana e cena insieme sotto le stelle.</dd></div>
-    <div><dt>Dove si dorme</dt><dd>In una villa privata a Monte di Luna, sopra Marina di Camerota: due appartamenti con camere doppie, a volte condivise con un altro ospite.</dd></div>
+    <div><dt>Dove si dorme</dt><dd>In una villa privata a Monte di Luna, sopra Marina di Camerota, in provincia di Salerno: due appartamenti con camere doppie, a volte condivise con un altro ospite.</dd></div>
     <div><dt>Quando</dt><dd>Da venerdì sera a domenica. Con il Long Weekend da giovedì a lunedì.</dd></div>
     <div><dt>Come ci si muove</dt><dd>Il driver privato è sempre con voi, dall'arrivo in stazione a Pisciotta-Palinuro alla partenza, in tutti i pacchetti tranne Self Drive.</dd></div>
     <div><dt>Quanto costa</dt><dd><strong>Da 340 € a persona</strong>, con villa, colazioni, gita in barca, trekking con guida, cooking class e cena già inclusi.<br>Self Drive 340 €: 2 notti, arrivi con la tua auto.<br>The Experience 440 €: 2 notti, driver dalla stazione.<br>Long Weekend 610 €: 4 notti, driver dalla stazione.<br>Il viaggio fino al Cilento è escluso.</dd></div>
@@ -967,6 +984,8 @@
   <div class="lezione">
     <h3 class="lezione-title">La lezione di cucina</h3>
     <p class="lezione-intro">La cooking class con Vincenza non è un corso. È un pomeriggio in cucina con una cilentana che sa fare cose che voi non sapete fare, e ve le insegna senza fronzoli.</p>
+    <details class="more">
+      <summary>Come si svolge la lezione</summary>
     <div class="steps-grid">
       <div class="step">
         <div class="step-num">01</div>
@@ -997,6 +1016,7 @@
         </div>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1217,27 +1237,28 @@
       <blockquote>«[…] è stata una vacanza fantastica dove lasci un pezzo di cuore in ogni cosa che fai, Ugo e la sua famiglia sono ospitalissimi gentilissimi e sempre a disposizione per ogni evenienza […]. Vacanza e host consigliatissimi per chi cerca una vacanza tranquilla.»</blockquote>
       <figcaption><strong>Ario</strong> · luglio 2019 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
     </figure>
-    <figure class="rv-card">
+    <figure class="rv-card rv-more">
       <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
       <blockquote>«Ho appena soggiornato con la mia famiglia nel fantastico appartamento di Ugo, inserito nel più ampio contesto di una splendida villa in collina. […] La vista dall’ampio terrazzo (per ottime colazioni all’aperto) è infatti superba […]. La signora Antonella, Mamma del proprietario, è stata super gentile e disponibile […]. Insomma, lo raccomando! Ritorneremo!»</blockquote>
       <figcaption><strong>Francesca</strong> · giugno 2018 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
     </figure>
-    <figure class="rv-card">
+    <figure class="rv-card rv-more">
       <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
       <blockquote>«[…] La casa è molto bella e il panorama è mozzafiato. Immersa nella natura, tranquillissima sia di giorno che di notte e dotata di tutti i comfort. Siamo stati davvero bene e speriamo di tornare presto!»</blockquote>
       <figcaption><strong>Angela</strong> · luglio 2022 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
     </figure>
-    <figure class="rv-card">
+    <figure class="rv-card rv-more">
       <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
       <blockquote>«Tutto perfetto, panorama terrazzo cucina stupendo, […] il posto merita tanto. Consigliatissimo!»</blockquote>
       <figcaption><strong>Francesco</strong> · luglio 2020 · <a href="https://www.airbnb.it/rooms/36257566" target="_blank" rel="noopener">Airbnb</a></figcaption>
     </figure>
-    <figure class="rv-card">
+    <figure class="rv-card rv-more">
       <span class="rv-stars" role="img" aria-label="4 stelle su 5">★★★★☆</span>
       <blockquote>«A 3 minuti di macchina dal paese, in posizione strategica per i trekking che portano alle cale più belle del Cilento, la casa di Ugo ha un bello spazio esterno con tavolo, sedie e dondolo vista mare e Marina. Ci siamo goduti tranquillità e tanto splendido mare. […]»</blockquote>
       <figcaption><strong>Cecilia</strong> · luglio 2022 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
     </figure>
   </div>
+  <button type="button" class="more-btn" id="rvMore" aria-expanded="false">Leggi altre 4 recensioni</button>
   <p class="rv-note">Estratti di recensioni Airbnb scritte da ospiti che hanno effettivamente soggiornato tramite la piattaforma; le parti omesse sono indicate con […]. La selezione è nostra; tutte le recensioni sono consultabili <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">sull’annuncio Airbnb</a>.</p>
 </section>
 
@@ -1249,7 +1270,7 @@
       <h2>Marina di Camerota, <em>il punto di partenza.</em></h2>
       <p class="territorio-lead">Tra il mare del Cilento, i sentieri del Parco Nazionale e gli uliveti che disegnano il paesaggio, Monte di Luna è il luogo da cui comincia questa esperienza.</p>
       <h3 class="dove-dormi">Dove si dorme: una villa privata a Monte di Luna</h3>
-      <p>Wild Table è un weekend organizzato per solo 8 persone, in una villa privata a Monte di Luna, Marina di Camerota, nel cuore del Parco Nazionale del Cilento.</p>
+      <p>Wild Table è un weekend organizzato per solo 8 persone, in una villa privata a Monte di Luna, Marina di Camerota (Salerno), nel cuore del Parco Nazionale del Cilento.</p>
       <p>Non prenoti una camera. Il driver ti aspetta in stazione venerdì sera e da lì ogni cosa è già pensata: dove dormi, cosa mangi, dove vai, chi ti guida. Torni a casa con qualche ricetta nuova e, probabilmente, con qualcuno con cui tenerti in contatto.</p>
       <p>Si dorme in <strong>due appartamenti</strong>. Le camere sono doppie: può capitare di condividere la stanza con uno dei compagni di viaggio. Fa parte dell'esperienza.</p>
       <p><strong>Porti solo te stesso.</strong> Il resto è incluso.</p>
@@ -1259,9 +1280,29 @@
     </div>
   </div>
 
+  <div class="mp-wrap">
+    <p class="mp-intro">La villa è a Monte di Luna, a circa 1,3 km in salita dal paese di Marina di Camerota, in provincia di Salerno. Il sentiero costiero che parte da Cala Bianca arriva proprio qui: il sabato si torna a piedi fino a casa.</p>
+    <figure class="mp-card" id="dove-siamo">
+      <div class="mp-map mp-static" role="img" aria-label="Mappa di Marina di Camerota: la villa a Monte di Luna, sopra il paese e il porto">
+        <div class="mp-stage">
+          <img src="img/mappa-villa.svg" alt="" width="1600" height="917" loading="lazy" decoding="async">
+          <span class="mp-lbl mp-lbl--paese" style="left:24%;top:46%">Marina di Camerota <small>(SA)</small></span>
+          <span class="mp-lbl mp-lbl--small" style="left:18.1%;top:70%">Porto</span>
+          <span class="mp-lbl mp-lbl--small" style="left:81%;top:84%">Pozzallo</span>
+          <span class="mp-lbl mp-lbl--small" style="left:92.2%;top:84%">Cala Bianca</span>
+          <span class="mp-pin" style="left:44.77%;top:34.01%"></span>
+          <span class="mp-lbl mp-lbl--villa" style="left:44.77%;top:34.01%">Wild Table · la villa</span>
+        </div>
+      </div>
+      <figcaption>La villa a Monte di Luna · <a id="mp-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=40.00768030193379,15.388783384616785" target="_blank" rel="noopener">Apri in Google Maps</a> <small style="margin-left:auto;opacity:.7">Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></small></figcaption>
+    </figure>
+  </div>
+
   <div class="arrivare" id="come-arrivare">
     <h3 class="arrivare-title">Il Cilento è più vicino di quanto credi.</h3>
     <p class="arrivare-intro">Niente auto, niente parcheggio. Il driver ti aspetta in stazione. Bastano un volo low cost o un Frecciarossa.</p>
+    <details class="more">
+      <summary>Come arrivare: aereo, treno e tempi di viaggio</summary>
     <div class="arrivare-grid">
 
     <div class="arrivare-card">
@@ -1298,29 +1339,7 @@
     <div class="arrivare-nota">
     <div><strong>Il driver è sempre con voi.</strong> Con The Experience e Long Weekend il driver privato vi aspetta alla stazione di Pisciotta-Palinuro e resta a vostra disposizione per tutto il soggiorno, fino alla partenza. Solo con Self Drive arrivi e ti muovi con la tua auto.</div>
   </div>
-  </div>
-</section>
-
-<!-- 5c · DOVE SIAMO: mappa della villa -->
-<section class="mappe" id="dove-siamo" aria-labelledby="mappe-titolo">
-  <div class="section-label">Dove siamo</div>
-  <h2 id="mappe-titolo">Sulla collina di Monte di Luna, <em>sopra il mare.</em></h2>
-  <p class="mp-intro">La villa è a Monte di Luna, a circa 1,3 km in salita dal paese di Marina di Camerota. Il sentiero costiero che parte da Cala Bianca arriva proprio qui: il sabato si torna a piedi fino a casa.</p>
-  <div class="mp-grid">
-    <figure class="mp-card">
-      <div class="mp-map mp-static" role="img" aria-label="Mappa di Marina di Camerota: la villa a Monte di Luna, sopra il paese e il porto">
-        <div class="mp-stage">
-          <img src="img/mappa-villa.svg" alt="" width="1600" height="917" loading="lazy" decoding="async">
-          <span class="mp-lbl mp-lbl--paese" style="left:24%;top:46%">Marina di Camerota</span>
-          <span class="mp-lbl mp-lbl--small" style="left:18.1%;top:70%">Porto</span>
-          <span class="mp-lbl mp-lbl--small" style="left:81%;top:84%">Pozzallo</span>
-          <span class="mp-lbl mp-lbl--small" style="left:92.2%;top:84%">Cala Bianca</span>
-          <span class="mp-pin" style="left:44.77%;top:34.01%"></span>
-          <span class="mp-lbl mp-lbl--villa" style="left:44.77%;top:34.01%">Wild Table · la villa</span>
-        </div>
-      </div>
-      <figcaption>La villa a Monte di Luna · <a id="mp-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=40.00768030193379,15.388783384616785" target="_blank" rel="noopener">Apri in Google Maps</a> <small style="margin-left:auto;opacity:.7">Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></small></figcaption>
-    </figure>
+    </details>
   </div>
 </section>
 
@@ -1477,7 +1496,7 @@
   <div style="font-size:0.78rem; line-height:1.8;">
     Parco Nazionale del Cilento · Patrimonio UNESCO<br>
     <strong style="color:rgba(255,255,255,0.85);">Politica di cancellazione</strong>: gratuita fino a 30 giorni prima. Il posto è trasferibile.<br>
-    © 2026 Wild Table Cilento · <a href="privacy.html">Informativa privacy</a>
+    © 2026 Wild Table Cilento · <a href="privacy.html">Informativa privacy</a><br><a href="#" class="torna-su">Torna su ↑</a>
   </div>
 </footer>
 
@@ -1795,6 +1814,19 @@ document.addEventListener('keydown', e => {
 });
 </script>
 <!-- MAPPE: Leaflet caricato solo quando la sezione entra nello schermo -->
+<script>
+// Recensioni: le altre si aprono su richiesta
+(function () {
+  var btn = document.getElementById('rvMore'); if (!btn) return;
+  var grid = btn.previousElementSibling, testo = btn.textContent;
+  btn.addEventListener('click', function () {
+    var open = grid.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Mostra meno recensioni' : testo;
+    if (!open) document.getElementById('recensioni').scrollIntoView();
+  });
+})();
+</script>
 <script type="module" src="/mappa-percorso/wt-route-map.js"></script>
 </body>
 </html>

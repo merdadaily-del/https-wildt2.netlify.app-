@@ -125,8 +125,8 @@ svg { width:16px; height:16px; fill:none; stroke: currentColor; stroke-width:1.5
 .sticky .wrap { height:100%; }
 .sticky .frame { aspect-ratio:auto; height:100%; max-height:none; min-height:0; }
 .steps { position:relative; margin-top: calc(-100vh + var(--wt-sticky-top, 0px)); margin-top: calc(-100dvh + var(--wt-sticky-top, 0px)); pointer-events:none; }
-.step { min-height: 58vh; min-height: 58dvh; display:flex; align-items:center; padding: 0 28px; }
-.step:first-child { min-height: 50vh; min-height: 50dvh; }
+.step { min-height: 48vh; min-height: 48dvh; display:flex; align-items:center; padding: 0 28px; }
+.step:first-child { min-height: 40vh; min-height: 40dvh; }
 .card { pointer-events:auto; max-width: 320px; background: rgba(251,248,242,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   padding: 18px 20px 16px; border-radius:2px; opacity:.25; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
 .step.active .card { opacity:1; transform:none; }
