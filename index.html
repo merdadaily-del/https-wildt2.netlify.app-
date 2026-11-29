@@ -774,6 +774,45 @@
     .in-breve-grid > div, .in-breve-grid > div + div { border-left: none; padding: 14px 0; border-top: 1px solid rgba(29,33,27,0.12); }
     .vincenza-img { max-height: 70vh; }
   }
+
+  /* ── RECENSIONI AIRBNB ── */
+  .recensioni { background: white; }
+  .rv-intro, .mp-intro { font-size: 1.07rem; color: #2a2a2a; max-width: 680px; margin-bottom: 32px; }
+  .rv-score { display: inline-flex; align-items: center; gap: 18px; background: var(--sabbia); padding: 20px 26px;
+              border-left: 3px solid var(--terracotta); text-decoration: none; color: var(--terra); margin-bottom: 36px; }
+  .rv-num { font-family: var(--f-titoli); font-size: 2.8rem; line-height: 1; color: var(--terra); }
+  .rv-num small { font-size: 1.1rem; color: #555; }
+  .rv-label { font-weight: 500; font-size: 1rem; line-height: 1.4; }
+  .rv-count { font-weight: 400; color: var(--terracotta); }
+  .rv-grid { columns: 3 300px; column-gap: 20px; }
+  .rv-card { break-inside: avoid; margin: 0 0 20px; background: var(--sabbia); padding: 26px 24px; }
+  .rv-stars { display: block; color: var(--terracotta); letter-spacing: 0.15em; margin-bottom: 12px; }
+  .rv-card blockquote { font-family: var(--f-titoli); font-size: 1.08rem; line-height: 1.55; color: #2a2a2a; margin-bottom: 14px; }
+  .rv-card figcaption { font-size: 0.95rem; color: #444; }
+  .rv-card figcaption a, .rv-note a, .rv-score:hover .rv-count { color: var(--terracotta); }
+  .rv-note { font-size: 0.95rem; color: #555; max-width: 760px; margin-top: 12px; }
+
+  /* ── MAPPE ── */
+  .mappe { background: var(--mare); color: var(--sabbia); }
+  .mappe h2 { color: var(--sabbia); }
+  .mappe h2 em { color: var(--terracotta-chiaro); }
+  .mappe .section-label { color: var(--terracotta-chiaro); }
+  .mappe .mp-intro { color: rgba(244,239,230,0.9); }
+  .mp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .mp-card { margin: 0; background: var(--sabbia); color: var(--terra); }
+  .mp-map { height: 380px; width: 100%; background: #e4ded2; }
+  .mp-card figcaption { font-size: 0.97rem; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mp-card figcaption a { color: var(--terracotta); }
+  .mp-replay { font: inherit; font-size: 0.95rem; background: none; border: 1px solid var(--salvia); color: var(--salvia);
+               border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+  .mp-replay:hover { background: var(--salvia); color: white; }
+  .mp-steps { margin: 28px 0 0; padding-left: 1.3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 32px; color: rgba(244,239,230,0.92); }
+  .mp-note { font-size: 0.92rem; color: rgba(244,239,230,0.75); margin-top: 14px; }
+  .mp-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--terracotta); border: 3px solid white; box-shadow: 0 0 0 6px rgba(161,79,51,.25); }
+  .mp-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--mare); border: 2px solid white; }
+  .mp-walker { width: 16px; height: 16px; border-radius: 50%; background: var(--terracotta); border: 3px solid white; box-shadow: 0 0 0 2px var(--mare); }
+  .leaflet-tooltip.mp-tip { font-family: var(--f-testo); font-size: .88rem; color: var(--terra); border: none; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  @media (max-width: 768px) { .mp-map { height: 320px; } .rv-score { display: flex; } }
 </style>
 </head>
 <body>
@@ -785,6 +824,7 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="#esperienza">L'esperienza</a></li>
     <li><a href="#territorio">Il territorio</a></li>
+    <li><a href="#recensioni">Recensioni</a></li>
     <li><a href="#vincenza">Vincenza</a></li>
     <li><a href="#programma">Il programma</a></li>
     <li><a href="#pacchetti">I pacchetti</a></li>
@@ -996,6 +1036,79 @@
     <div><strong>Il driver è sempre con voi.</strong> Con The Experience e Long Weekend il driver privato vi aspetta alla stazione di Pisciotta-Palinuro e resta a vostra disposizione per tutto il soggiorno, fino alla partenza. Solo con Self Drive arrivi e ti muovi con la tua auto.</div>
   </div>
   </div>
+</section>
+
+<!-- 5b · RECENSIONI AIRBNB DELLA VILLA (estratti rilevati il 29/11/2026; tagli indicati con […]) -->
+<section class="recensioni" id="recensioni" aria-labelledby="recensioni-titolo">
+  <div class="section-label">Recensioni del soggiorno</div>
+  <h2 id="recensioni-titolo">Chi ha soggiornato alla villa <em>— recensioni Airbnb</em></h2>
+  <p class="rv-intro">Prima di Wild Table, la villa ha ospitato viaggiatori tramite Airbnb. Queste recensioni riguardano il soggiorno.</p>
+  <a class="rv-score" href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">
+    <span class="rv-num">4,8<small>/5</small></span>
+    <span class="rv-label">Valutazione degli ospiti su Airbnb<br><span class="rv-count">34 recensioni →</span></span>
+  </a>
+  <div class="rv-grid">
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote>«Ho soggiornato presso la casa di Ugo con la mia famiglia, ci siamo trovati più che bene. […] Ugo e la sua famiglia sono gentilissimi e molto disponibili e tempestivi nelle richieste ed esigenze. […] Consiglio assolutamente di soggiornare qui, per chi volesse trascorrere una vacanza a Marina di Camerota.»</blockquote>
+      <figcaption><strong>Veronika</strong> · agosto 2024 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote>«La casa di Ugo corrisponde perfettamente a quanto descritto sul sito. […] Il proprietario Ugo, e sua madre la sig.ra Antonella, sono stati disponibilissimi in merito alle nostre richieste di vario genere. […] Una citazione particolare va fatta alla sig.ra Antonella, ci ha fatto assaggiare una melanzana ripiena gustosissima, tipica cilentana, preparata direttamente da lei, provare( assaggiare) per credere. Sicuramente contiamo di ritornare l’anno prossimo nella casa di Ugo.»</blockquote>
+      <figcaption><strong>Aniello</strong> · agosto 2018 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote>«[…] è stata una vacanza fantastica dove lasci un pezzo di cuore in ogni cosa che fai, Ugo e la sua famiglia sono ospitalissimi gentilissimi e sempre a disposizione per ogni evenienza […]. Vacanza e host consigliatissimi per chi cerca una vacanza tranquilla.»</blockquote>
+      <figcaption><strong>Ario</strong> · luglio 2019 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote>«Ho appena soggiornato con la mia famiglia nel fantastico appartamento di Ugo, inserito nel più ampio contesto di una splendida villa in collina. […] La vista dall’ampio terrazzo (per ottime colazioni all’aperto) è infatti superba […]. La signora Antonella, Mamma del proprietario, è stata super gentile e disponibile […]. Insomma, lo raccomando! Ritorneremo!»</blockquote>
+      <figcaption><strong>Francesca</strong> · giugno 2018 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote>«[…] La casa è molto bella e il panorama è mozzafiato. Immersa nella natura, tranquillissima sia di giorno che di notte e dotata di tutti i comfort. Siamo stati davvero bene e speriamo di tornare presto!»</blockquote>
+      <figcaption><strong>Angela</strong> · luglio 2022 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span>
+      <blockquote>«Tutto perfetto, panorama terrazzo cucina stupendo, […] il posto merita tanto. Consigliatissimo!»</blockquote>
+      <figcaption><strong>Francesco</strong> · luglio 2020 · <a href="https://www.airbnb.it/rooms/36257566" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" role="img" aria-label="4 stelle su 5">★★★★☆</span>
+      <blockquote>«A 3 minuti di macchina dal paese, in posizione strategica per i trekking che portano alle cale più belle del Cilento, la casa di Ugo ha un bello spazio esterno con tavolo, sedie e dondolo vista mare e Marina. Ci siamo goduti tranquillità e tanto splendido mare. […]»</blockquote>
+      <figcaption><strong>Cecilia</strong> · luglio 2022 · <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">Airbnb</a></figcaption>
+    </figure>
+  </div>
+  <p class="rv-note">Estratti di recensioni Airbnb scritte da ospiti che hanno effettivamente soggiornato tramite la piattaforma; le parti omesse sono indicate con […]. La selezione è nostra; tutte le recensioni sono consultabili <a href="https://www.airbnb.it/rooms/20418972" target="_blank" rel="noopener">sull’annuncio Airbnb</a>.</p>
+</section>
+
+<!-- 5c · DOVE SIAMO + MAPPA ANIMATA DEL TREKKING -->
+<section class="mappe" id="dove-siamo" aria-labelledby="mappe-titolo">
+  <div class="section-label">Dove siamo</div>
+  <h2 id="mappe-titolo">Sulla collina di Monte di Luna, <em>sopra il mare.</em></h2>
+  <p class="mp-intro">La villa è a Monte di Luna, a circa 1,3 km in salita dal paese di Marina di Camerota. Poco sotto parte il sentiero costiero verso Cala Bianca, nell'Area Marina Protetta Costa degli Infreschi.</p>
+  <div class="mp-grid">
+    <figure class="mp-card">
+      <div id="mp-map-villa" class="mp-map" role="img" aria-label="Mappa di Marina di Camerota con la posizione della villa a Monte di Luna"></div>
+      <figcaption>La villa a Monte di Luna · <a id="mp-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=40.00702,15.3879" target="_blank" rel="noopener">Apri in Google Maps</a></figcaption>
+    </figure>
+    <figure class="mp-card">
+      <div id="mp-map-trek" class="mp-map" role="img" aria-label="Mappa animata del sentiero da spiaggia Lentiscelle a Cala Bianca, passando per Cala Monte di Luna e spiaggia del Pozzallo"></div>
+      <figcaption>Il trekking: da Lentiscelle a Cala Bianca, circa 4 km · <button type="button" id="mp-replay" class="mp-replay">Rivedi il percorso</button></figcaption>
+    </figure>
+  </div>
+  <ol class="mp-steps" aria-label="Tappe del trekking">
+    <li><strong>Spiaggia Lentiscelle</strong> — partenza del sentiero</li>
+    <li><strong>Cala Monte di Luna</strong> — arco naturale nella roccia</li>
+    <li><strong>Spiaggia del Pozzallo</strong> — prima caletta</li>
+    <li><strong>Cala Bianca</strong> — ciottoli bianchi e acqua turchese</li>
+  </ol>
+  <p class="mp-note">Tracciato indicativo, non utilizzabile per la navigazione.</p>
 </section>
 
 <!-- 6 · IL PROGRAMMA -->
@@ -1594,6 +1707,134 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
+</script>
+<!-- MAPPE: Leaflet caricato solo quando la sezione entra nello schermo -->
+<script>
+(function () {
+  // ---- Coordinate --------------------------------------------------------
+  // Villa: posizione approssimativa Airbnb. SOSTITUIRE con quella esatta.
+  var VILLA = [40.00702, 15.3879];
+  // Tappe (fonti: CAI per Lentiscelle; schede pubbliche per le cale)
+  var TAPPE = [
+    { nome: 'Spiaggia Lentiscelle', ll: [40.00070, 15.37682] },
+    { nome: 'Cala Monte di Luna',   ll: [39.99710, 15.39760] },
+    { nome: 'Spiaggia del Pozzallo',ll: [39.99720, 15.40760] },
+    { nome: 'Cala Bianca',          ll: [39.99734, 15.41102] }
+  ];
+  // Tracciato indicativo (punti intermedi nell'entroterra, sopra la costa)
+  var TRACCIATO = [
+    [40.00070, 15.37682], [40.00110, 15.38150], [40.00020, 15.38700],
+    [39.99900, 15.39250], [39.99760, 15.39760], [39.99830, 15.40250],
+    [39.99760, 15.40760], [39.99800, 15.40950], [39.99734, 15.41102]
+  ];
+  var TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+  var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.getElementById('mp-gmaps').href =
+    'https://www.google.com/maps/search/?api=1&query=' + VILLA[0] + ',' + VILLA[1];
+
+  function loadLeaflet(cb) {
+    if (window.L) return cb();
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.onload = cb;
+    document.head.appendChild(js);
+  }
+
+  function baseMap(id, center, zoom) {
+    var m = L.map(id, { scrollWheelZoom: false, zoomControl: true, attributionControl: true })
+             .setView(center, zoom);
+    L.tileLayer(TILES, { attribution: ATTR, subdomains: 'abcd', maxZoom: 19 }).addTo(m);
+    return m;
+  }
+
+  function initVilla() {
+    var m = baseMap('mp-map-villa', VILLA, 14);
+    L.marker(VILLA, { icon: L.divIcon({ className: '', html: '<div class="mp-pin"></div>', iconSize: [24, 24] }),
+                      keyboard: false })
+      .addTo(m)
+      .bindTooltip('Wild Table · la villa', { permanent: true, direction: 'top', offset: [0, -14], className: 'mp-tip' });
+  }
+
+  var trek = { map: null, line: null, walker: null, timer: null };
+
+  function initTrek() {
+    var m = trek.map = baseMap('mp-map-trek', [39.9990, 15.3940], 14);
+    m.fitBounds(L.latLngBounds(TRACCIATO.concat([VILLA])).pad(0.15));
+    TAPPE.forEach(function (t, i) {
+      L.marker(t.ll, { icon: L.divIcon({ className: '', html: '<div class="mp-dot"></div>', iconSize: [16, 16] }),
+                       keyboard: false })
+        .addTo(m)
+        .bindTooltip((i + 1) + '. ' + t.nome, { direction: i % 2 ? 'bottom' : 'top', className: 'mp-tip',
+                                                 permanent: i === 0 || i === TAPPE.length - 1 });
+    });
+    L.marker(VILLA, { icon: L.divIcon({ className: '', html: '<div class="mp-pin"></div>', iconSize: [24, 24] }),
+                      keyboard: false })
+      .addTo(m).bindTooltip('La villa', { direction: 'top', offset: [0, -12], className: 'mp-tip' });
+    animate();
+  }
+
+  // Interpola il tracciato in passi regolari e lo "disegna" progressivamente
+  function densify(pts, n) {
+    var out = [], segs = [], tot = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]);
+      segs.push(d); tot += d;
+    }
+    for (var k = 0; k <= n; k++) {
+      var target = tot * k / n, acc = 0;
+      for (var s = 0; s < segs.length; s++) {
+        if (acc + segs[s] >= target || s === segs.length - 1) {
+          var f = segs[s] ? (target - acc) / segs[s] : 0;
+          out.push([pts[s][0] + (pts[s+1][0] - pts[s][0]) * f, pts[s][1] + (pts[s+1][1] - pts[s][1]) * f]);
+          break;
+        }
+        acc += segs[s];
+      }
+    }
+    return out;
+  }
+
+  function animate() {
+    var m = trek.map;
+    clearInterval(trek.timer);
+    if (trek.line) m.removeLayer(trek.line);
+    if (trek.walker) m.removeLayer(trek.walker);
+    var pts = densify(TRACCIATO, 160);
+    var style = { color: '#a14f33', weight: 5, opacity: .95, dashArray: '1 9', lineCap: 'round' };
+    if (reduced) { trek.line = L.polyline(pts, style).addTo(m); return; }
+    trek.line = L.polyline([pts[0]], style).addTo(m);
+    trek.walker = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="mp-walker"></div>', iconSize: [22, 22] }),
+                                     keyboard: false, interactive: false }).addTo(m);
+    var i = 1;
+    trek.timer = setInterval(function () {
+      if (i >= pts.length) { clearInterval(trek.timer); return; }
+      trek.line.addLatLng(pts[i]);
+      trek.walker.setLatLng(pts[i]);
+      i++;
+    }, 28);
+  }
+
+  document.getElementById('mp-replay').addEventListener('click', function () { if (trek.map) animate(); });
+
+  var section = document.getElementById('dove-siamo');
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    loadLeaflet(function () { initVilla(); initTrek(); });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { start(); io.disconnect(); }
+    }, { rootMargin: '200px' });
+    io.observe(section);
+  } else { start(); }
+})();
 </script>
 </body>
 </html>
